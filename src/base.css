@@ -1,0 +1,35 @@
+.openshelf-url{overflow-wrap:anywhere;user-select:text;font-family:var(--font-monospace);font-size:var(--font-smallest)}
+.openshelf-link{display:inline-block;margin-inline-end:8px;white-space:nowrap}
+.openshelf-link:focus-visible{outline:2px solid var(--interactive-accent);outline-offset:3px}
+.modal.openshelf-compare{width:min(760px,95vw)}
+.openshelf-compare .setting-item{flex-wrap:wrap;gap:8px;padding:13px 0}
+.openshelf-compare .setting-item-info{min-width:170px}
+.openshelf-compare .setting-item-control{flex-wrap:wrap;gap:7px}
+.openshelf-compare .setting-item-name{font-weight:600}
+.openshelf-compare h3{color:var(--text-muted);font-size:12px;text-transform:uppercase;letter-spacing:.08em;margin:22px 0 4px}
+.openshelf-price:not(:empty){color:var(--text-success);font-weight:700;margin-left:10px;font-variant-numeric:tabular-nums}
+.openshelf-quote:not([hidden]){width:100%;display:flex;align-items:end;gap:9px;flex-wrap:wrap;padding:12px;background:var(--background-secondary);border-radius:10px}
+.openshelf-quote label{font-size:12px;color:var(--text-muted)}
+.openshelf-quote :is(input,select){display:block;margin-top:4px}
+.openshelf-quote input{width:100px}
+.os-bulk,.os-scan{display:block;width:100%!important;margin:12px 0}
+.os-scan input{display:block;margin-top:6px}
+.os-watch{border:1px solid var(--background-modifier-border);border-radius:10px;margin:8px 0;padding:12px;background:var(--background-secondary)}
+.os-watch summary{cursor:pointer;font-weight:600}
+.os-catalog{display:block;margin:8px 0}
+.os-watch progress{accent-color:var(--interactive-accent)}
+.os-watch .setting-item{padding:8px 0}
+.os-paste{flex:1 0 100%;min-width:0}
+.os-paste summary{cursor:pointer;color:var(--text-accent)}
+.os-paste p{font-size:var(--font-small);margin:6px 0}
+
+.os-library-row{border-top:1px solid var(--background-modifier-border);padding:12px 0;overflow-wrap:anywhere}
+.os-library-row small{display:block;color:var(--text-muted);margin:3px 0 9px}
+.os-library-row>div,.os-library-form{display:flex;flex-wrap:wrap;gap:7px}
+.os-library-form .os-bulk{margin:0}
+.os-library-form{margin-bottom:12px}
+.os-library-form [hidden]{display:none!important}
+.openshelf-compare .os-watch select{max-width:100%}
+.os-availability{padding:10px 0}
+.os-availability small{display:block;color:var(--text-muted);overflow-wrap:anywhere}
+.os-availability>div>div{padding:8px 0}

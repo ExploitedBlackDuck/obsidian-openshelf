@@ -1,0 +1,19 @@
+<!doctype html><meta charset="utf-8"><title>OpenShelf</title>
+<style>
+body{width:320px;margin:0;padding:22px;color:#163f39;background:#faf8f0;font:14px/1.45 system-ui}
+h1{font: bold 27px Georgia;margin:0}label{display:block;font-weight:600;margin:12px 0}
+input,button{display:block;width:100%;box-sizing:border-box;border:1px solid #cbd6cc;border-radius:7px;padding:9px;font:inherit;font-weight:400;margin:4px 0}
+button{background:#16544a;color:white;font-weight:600;cursor:pointer}button:disabled{opacity:.45}
+small{display:block;color:#53655e}p{color:#8b4e21}
+#cover{float:right;width:64px;max-height:100px;object-fit:contain;margin:0 0 8px 12px;border-radius:3px;box-shadow:0 3px 9px #163f3930}form{clear:both}[hidden]{display:none!important}#offer{padding:14px;background:#e5eee4;border-radius:10px}#offer strong{display:block;font: bold 24px Georgia}#offer small{margin:6px 0}</style>
+<img hidden id="cover" referrerpolicy="no-referrer" alt="Selected book cover"><h1>OpenShelf</h1><small id="mode">Amazon.com &nbsp; / &nbsp; Book capture</small>
+<p id="status" role="status">Looking for book details…</p>
+<div id="offer" hidden><strong></strong><small></small><span></span></div><form hidden>
+<label>Title<input name="title" required maxlength="200"></label>
+<label>Author<input name="author" maxlength="140"></label>
+<label>ISBN <small>Optional · Check the selected edition</small><input name="isbn" maxlength="24"></label>
+<label>Format<input name="format" maxlength="60"></label>
+<label>Vault name<input name="vault" placeholder="Enter your vault name" required data-hint="vault" maxlength="90"></label>
+<button disabled>Review in Obsidian</button>
+<small>Only the vault preference is stored in this extension. Confirm the save in Obsidian.</small>
+<button type="button" id="copy" disabled>Copy for manual import</button><details><summary>Show import link</summary><textarea readonly aria-label="Import link" rows="4" style="width:98%"></textarea><small>Paste into OpenShelf → Import copied book. This link contains your vault name and book details.</small></details></form><script src="capture.js"></script><script src="price.js"></script><script src="popup.js"></script>
