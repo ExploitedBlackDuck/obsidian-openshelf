@@ -1,6 +1,6 @@
 # OpenShelf for Obsidian
 
-OpenShelf keeps a book list in your Obsidian vault. You can track what you own, plan your reading and compare a library copy with a bookstore offer. Start with the ten fictional books. You can try them without Chrome or an Amazon account.
+OpenShelf keeps a book list in your Obsidian vault. You can track what you own, plan your reading and compare a library copy with a bookstore offer. Start with the ten fictional books. You can try them without a browser extension or an Amazon account.
 
 ## Install the desktop beta
 
@@ -39,11 +39,23 @@ An ISBN identifies an edition. A hardcover and paperback can have different numb
 
 ### 5. Bring in a book from Amazon.com
 
-The optional Chrome extension is version 0.2.1. Move the extracted **extension** folder to a permanent location first. In a separate test profile, open `chrome://extensions`, turn on **Developer mode**, choose **Load unpacked** and select the unzipped **extension** folder. Keep it in place.
+[Chrome extension (ZIP)](https://github.com/ExploitedBlackDuck/obsidian-openshelf/releases/download/0.9.5/OpenShelf-Chrome-0.2.1.zip) · [Firefox extension (ZIP)](https://github.com/ExploitedBlackDuck/obsidian-openshelf/releases/download/0.9.5/OpenShelf-Firefox-0.2.1.zip) · [Safari extension (ZIP)](https://github.com/ExploitedBlackDuck/obsidian-openshelf/releases/download/0.9.5/OpenShelf-Safari-0.2.1.zip)
+
+### Install your browser extension
+
+Choose one ZIP above and extract it to its own folder. Use a test profile where available.
+
+- **Chrome**. Open `chrome://extensions`, turn on **Developer mode** and select **Load unpacked**. Choose the folder containing `manifest.json` and `popup.html`. Keep it in place.
+- **Firefox 142 or later**. Open `about:debugging#/runtime/this-firefox`, choose **Load Temporary Add-on** and select the extracted `manifest.json`. Firefox removes this temporary installation on restart. [Mozilla instructions](https://extensionworkshop.com/documentation/develop/temporary-installation-in-firefox/).
+- **Safari on Mac**. In **Safari → Settings → Advanced**, show features for web developers. In **Settings → Developer**, select **Add Temporary Extension** and choose the extracted folder. Review the unsigned extension prompt. Confirm OpenShelf is enabled under **Extensions**. Safari removes it when you quit or after 24 hours. If the option is missing, use manual entry. [Apple instructions](https://developer.apple.com/documentation/safariservices/running-your-safari-web-extension).
+
+Only load extensions whose source you trust. The Firefox and Safari packages are for testing. They don’t include a signed installer. OpenShelf 0.9.5 is desktop only.
+
+### Save a book from the browser
 
 1. Open a book's Amazon.com page. Select the edition you want. Open the OpenShelf extension.
 2. Check the title, format and ISBN. Enter the exact vault name shown in Obsidian. For example, if your vault folder is **Reading Lab**, enter **Reading Lab**.
-3. Choose **Review in Obsidian**. If Chrome asks, choose **Open Obsidian** once. You can leave **Always allow** unchecked.
+3. Choose **Review in Obsidian**. If your browser asks, choose **Open Obsidian** once. You can leave **Always allow** unchecked.
 4. Review the details. Turn on **Save cover art** if you'd like a local JPEG. Choose **Save & find bookstores**.
 
 Look in **OpenShelf/Wishlist** for the Markdown note and **OpenShelf/Covers** for the downloaded image. Changing shelves updates the note in place. A repeat import opens the existing note and leaves its artwork alone. Changing the ISBN during review drops the original Amazon link and art. Capture the correct edition again if you need its cover.
@@ -96,13 +108,13 @@ Choose **Alerts → Preview alert** to see an example. Saved prices only doesn't
 
 ## If something doesn't work
 
-- **Chrome didn't open Obsidian.** Choose **Copy for manual import**. In Obsidian's command palette, run **OpenShelf → Import copied book**. This also works for price links.
+- **The browser didn't open Obsidian.** Choose **Copy for manual import**. In Obsidian's command palette, run **OpenShelf → Import copied book**. This also works for price links.
 - **A book seems missing.** Check the vault name, choose **My library** and select **Clear All**.
 - **A price won't import.** Compare the ISBNs. Check for multiple prices in the listing. Enter the amount by hand if necessary.
 - **A feature is missing.** Leave Sample books. For edition-specific prices and alerts, open a saved book with an ISBN.
 
 ## Privacy and feedback
 
-The extension reads the active page when you ask and remembers your vault name. Import links include that name and book or price details. A cover preview or download can contact Amazon. Store and catalog searches share the ISBN or search terms with the site. Back up your notes, covers and plugin data.json together.
+The extension reads the active page when you ask and remembers your vault name. Import links include that name and book or price details. Chrome can load a preview from Amazon. Firefox and Safari skip previews. Saving a cover in Obsidian contacts Amazon. Store and catalog searches share the ISBN or search terms with the site. Back up your notes, covers and plugin data.json together.
 
 Report feedback in [GitHub Issues](https://github.com/ExploitedBlackDuck/obsidian-openshelf/issues/new). Issues are public. Include your operating system, Obsidian version, OpenShelf version, steps, expected result and actual result. For example, “On 0.9.5 I chose To read and Purchased in Sample books. I expected three books and saw two.” Remove vault names, import links and private notes from screenshots.

@@ -1,18 +1,28 @@
 # OpenShelf for Obsidian
 
-Keep your reading list in Markdown. Save a book you find on Amazon, see whether your library has a copy and compare prices at local bookstores. You can also enter books by hand and use the reading tracker without Chrome.
+Found a book on Amazon? Save it in Obsidian, check your library and compare prices at local bookstores. Track what you own and what you want to read. Your notes stay in your vault.
 
-[Download the Chrome extension (0.2.1 ZIP)](https://github.com/ExploitedBlackDuck/obsidian-openshelf/releases/download/0.9.5/OpenShelf-Chrome-0.2.1.zip) · [Installation guide](https://github.com/ExploitedBlackDuck/obsidian-openshelf#capture-a-book-from-amazoncom)
+## Browser extensions
 
-**Chrome** is optional. Extract the ZIP to a permanent folder. In `chrome://extensions`, enable **Developer mode**, choose **Load unpacked** and select the extracted folder containing `manifest.json`.
+[Chrome extension (ZIP)](https://github.com/ExploitedBlackDuck/obsidian-openshelf/releases/download/0.9.5/OpenShelf-Chrome-0.2.1.zip) · [Firefox extension (ZIP)](https://github.com/ExploitedBlackDuck/obsidian-openshelf/releases/download/0.9.5/OpenShelf-Firefox-0.2.1.zip) · [Safari extension (ZIP)](https://github.com/ExploitedBlackDuck/obsidian-openshelf/releases/download/0.9.5/OpenShelf-Safari-0.2.1.zip)
 
-**Firefox and Safari** don’t have OpenShelf extensions yet. In Obsidian, choose **My library → Add book** and enter the title, author and ISBN by hand.
+These optional 0.2.1 beta downloads are for desktop testing. Firefox and Safari are unsigned temporary extensions. You can always use **My library → Add book** without a browser extension.
 
 **0.9.5 public beta** · Obsidian desktop 1.6.0 or later · Tested on macOS
 
 [Download the beta ZIP](https://github.com/ExploitedBlackDuck/obsidian-openshelf/releases/download/0.9.5/OpenShelf-0.9.5-beta.zip) · [Read the guide with 11 examples](OpenShelf-Guide.md) · [Download the silent video](https://github.com/ExploitedBlackDuck/obsidian-openshelf/releases/download/0.9.5/OpenShelf-Tour.mp4) · [English captions](https://github.com/ExploitedBlackDuck/obsidian-openshelf/releases/download/0.9.5/OpenShelf-Tour.srt)
 
 ![The Quiet Atlas at page 164 of 328 in the sample library](docs/reading.png)
+
+### Install your browser extension
+
+Choose one ZIP above and extract it to its own folder. Use a test profile where available.
+
+- **Chrome**. Open `chrome://extensions`, turn on **Developer mode** and select **Load unpacked**. Choose the folder containing `manifest.json` and `popup.html`. Keep it in place.
+- **Firefox 142 or later**. Open `about:debugging#/runtime/this-firefox`, choose **Load Temporary Add-on** and select the extracted `manifest.json`. Firefox removes this temporary installation on restart. [Mozilla instructions](https://extensionworkshop.com/documentation/develop/temporary-installation-in-firefox/).
+- **Safari on Mac**. In **Safari → Settings → Advanced**, show features for web developers. In **Settings → Developer**, select **Add Temporary Extension** and choose the extracted folder. Review the unsigned extension prompt. Confirm OpenShelf is enabled under **Extensions**. Safari removes it when you quit or after 24 hours. If the option is missing, use manual entry. [Apple instructions](https://developer.apple.com/documentation/safariservices/running-your-safari-web-extension).
+
+Only load extensions whose source you trust. The Firefox and Safari packages are for testing. They don’t include a signed installer. OpenShelf 0.9.5 is desktop only.
 
 ## Install in a test vault
 
@@ -36,7 +46,7 @@ Sample changes disappear when you leave. Choose **My library → Add book** to s
 
 ## Capture a book from Amazon.com
 
-[Download the Chrome extension ZIP](https://github.com/ExploitedBlackDuck/obsidian-openshelf/releases/download/0.9.5/OpenShelf-Chrome-0.2.1.zip) and extract it to a permanent folder. If you downloaded the full beta ZIP, use its **extension** folder instead. In Chrome, open `chrome://extensions`, enable **Developer mode**, choose **Load unpacked** and select the folder containing the extension’s `manifest.json` and `popup.html`.
+Use your installed extension. If the browser does not open Obsidian, choose **Copy for manual import** or copy the text under **Show import link**. In Obsidian, run **OpenShelf → Import copied book** and paste the link.
 
 1. On an Amazon.com book page, open the OpenShelf extension and check the edition, ISBN and exact vault name.
 2. Choose **Review in Obsidian**, then **Open Obsidian** if prompted. To download a JPEG, select **Save cover art**. Choose **Save & find bookstores**.
@@ -48,7 +58,7 @@ The [90-second tour](https://github.com/ExploitedBlackDuck/obsidian-openshelf/re
 
 - Add any number of libraries and local shops. Automatic availability checks support Welles Turner and Avon Free Public Library. Use other catalogs manually. Confirm stock before traveling.
 - **Saved prices only** checks offers you record. Optional online checks contact a selected shop daily or weekly while Obsidian is open. Store pages can change or block lookups. Prices exclude tax and shipping.
-- The extension reads the current page on request and remembers your vault name. Import links include the vault name and book or offer details. Cover previews and downloads may contact Amazon. Searches send the ISBN or search terms to the selected site.
+- The extension reads the current page on request and remembers your vault name. Import links include the vault name and book or offer details. Chrome may load a cover preview from Amazon. The Firefox and Safari test builds skip the preview. Selecting Save cover art in Obsidian requests the cover from Amazon. Searches send the ISBN or search terms to the selected site.
 - Reimporting a duplicate opens the existing note. It won't replace a missing cover. Back up **OpenShelf/Covers** and plugin **data.json** along with your notes.
 
 ## Send feedback
@@ -58,3 +68,5 @@ The [90-second tour](https://github.com/ExploitedBlackDuck/obsidian-openshelf/re
 ## Build and test
 
 With Node.js 22 or later, run `node build.cjs` to regenerate the plugin and local HTML preview. To run the offline tests, install the test dependency with `npm install --no-save --package-lock=false linkedom@0.18.12` and run `node --test tests/*.mjs tests/*.cjs` in a shell that expands wildcards.
+
+Run `python3 ports/build.py` to generate the Firefox and Safari ZIPs in `dist`. With the test dependency above, run `node --test ports/check.mjs` for packaged popup tests. On macOS with Xcode, run `bash ports/build-safari.sh` for an unsigned local build check.
