@@ -2,13 +2,23 @@
 
 Keep your reading list in Markdown. Save a book you find on Amazon, see whether your library has a copy and compare prices at local bookstores. You can also enter books by hand and use the reading tracker without Chrome.
 
-**0.9.5 public beta** · Obsidian desktop 1.6.0 or later · Tested on macOS · Optional Chrome extension 0.2.1
+[Download the Chrome extension (0.2.1 ZIP)](https://github.com/ExploitedBlackDuck/obsidian-openshelf/releases/download/0.9.5/OpenShelf-Chrome-0.2.1.zip) · [Installation guide](https://github.com/ExploitedBlackDuck/obsidian-openshelf#capture-a-book-from-amazoncom)
+
+**Chrome** is optional. Extract the ZIP to a permanent folder. In `chrome://extensions`, enable **Developer mode**, choose **Load unpacked** and select the extracted folder containing `manifest.json`.
+
+**Firefox and Safari** don’t have OpenShelf extensions yet. In Obsidian, choose **My library → Add book** and enter the title, author and ISBN by hand.
+
+**0.9.5 public beta** · Obsidian desktop 1.6.0 or later · Tested on macOS
 
 [Download the beta ZIP](https://github.com/ExploitedBlackDuck/obsidian-openshelf/releases/download/0.9.5/OpenShelf-0.9.5-beta.zip) · [Read the guide with 11 examples](OpenShelf-Guide.md) · [Download the silent video](https://github.com/ExploitedBlackDuck/obsidian-openshelf/releases/download/0.9.5/OpenShelf-Tour.mp4) · [English captions](https://github.com/ExploitedBlackDuck/obsidian-openshelf/releases/download/0.9.5/OpenShelf-Tour.srt)
 
 ![The Quiet Atlas at page 164 of 328 in the sample library](docs/reading.png)
 
 ## Install in a test vault
+
+In Obsidian desktop, open **Settings → Community plugins → Browse**, search for **OpenShelf**, then choose **Install** and **Enable**. Open the command palette and choose **OpenShelf → Open library**. The browser extension is a separate download.
+
+### Manual installation
 
 1. Back up your vault. Download **OpenShelf-0.9.5-beta.zip** from [Releases](https://github.com/ExploitedBlackDuck/obsidian-openshelf/releases/tag/0.9.5). GitHub's automatic source archives are for developers.
 2. Extract the ZIP. Copy the **openshelf** folder into **.obsidian/plugins** inside your test vault. Create **plugins** if missing. The final path should be `.obsidian/plugins/openshelf/main.js`, alongside `manifest.json` and `styles.css`.
@@ -26,7 +36,7 @@ Sample changes disappear when you leave. Choose **My library → Add book** to s
 
 ## Capture a book from Amazon.com
 
-Keep the extracted **extension** folder in a permanent location. In a separate Chrome test profile, open `chrome://extensions`, enable **Developer mode**, choose **Load unpacked** and select **extension**.
+[Download the Chrome extension ZIP](https://github.com/ExploitedBlackDuck/obsidian-openshelf/releases/download/0.9.5/OpenShelf-Chrome-0.2.1.zip) and extract it to a permanent folder. If you downloaded the full beta ZIP, use its **extension** folder instead. In Chrome, open `chrome://extensions`, enable **Developer mode**, choose **Load unpacked** and select the folder containing the extension’s `manifest.json` and `popup.html`.
 
 1. On an Amazon.com book page, open the OpenShelf extension and check the edition, ISBN and exact vault name.
 2. Choose **Review in Obsidian**, then **Open Obsidian** if prompted. To download a JPEG, select **Save cover art**. Choose **Save & find bookstores**.
