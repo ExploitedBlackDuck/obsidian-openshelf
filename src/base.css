@@ -12,7 +12,7 @@
 .openshelf-quote label{font-size:12px;color:var(--text-muted)}
 .openshelf-quote :is(input,select){display:block;margin-top:4px}
 .openshelf-quote input{width:100px}
-.os-bulk,.os-scan{display:block;width:100%!important;margin:12px 0}
+.modal .modal-content .os-bulk,.modal .modal-content .os-scan{display:block;width:100%;margin:12px 0}
 .os-scan input{display:block;margin-top:6px}
 .os-watch{border:1px solid var(--background-modifier-border);border-radius:10px;margin:8px 0;padding:12px;background:var(--background-secondary)}
 .os-watch summary{cursor:pointer;font-weight:600}
@@ -28,7 +28,7 @@
 .os-library-row>div,.os-library-form{display:flex;flex-wrap:wrap;gap:7px}
 .os-library-form .os-bulk{margin:0}
 .os-library-form{margin-bottom:12px}
-.os-library-form [hidden]{display:none!important}
+.modal .os-library-form [hidden]{display:none}
 .openshelf-compare .os-watch select{max-width:100%}
 .os-availability{padding:10px 0}
 .os-availability small{display:block;color:var(--text-muted);overflow-wrap:anywhere}

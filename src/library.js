@@ -40,7 +40,7 @@ function mountLibrary(root,api){
    const cover=el(parent,'span','os-cover');
    cover.setAttribute('aria-hidden','true');
    const [fg,image]=jackets[b.art??([...b.title].reduce((n,c)=>n+c.charCodeAt(0),0)%jackets.length)];
-   cover.style.backgroundImage='url("'+image+'")';cover.style.color=fg;
+   cover.style.setProperty('--os-art','url("'+image+'")');cover.style.color=fg;
    el(cover,'span','os-lettering',b.title);el(cover,'span','os-by',b.author);
    if(b.image){
      const img=el(cover,'img');img.alt='';img.loading='lazy';
@@ -180,7 +180,7 @@ function mountLibrary(root,api){
    if(!q&&!active&&reading.length){
      const b=reading[focus%reading.length];
      const hero=el(feature,'div','os-feature');
-     hero.style.backgroundImage='url("'+landscape+'")';
+     hero.style.setProperty('--os-art','url("'+landscape+'")');
      jacket(hero,b);
      const info=el(hero,'div','os-info');
      el(info,'small','os-caption','Continue reading');

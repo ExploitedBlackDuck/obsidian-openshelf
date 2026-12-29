@@ -332,9 +332,16 @@ class ShelfModal extends Modal{
         window.open(url,'_blank','noopener,noreferrer');
       });
       if(seller)quoteControls(this,b,row,name,url);
-      row.addButton(btn=>btn.setButtonText('Copy link').onClick(async()=>{
-        try{await navigator.clipboard.writeText(url);new Notice('Copied link for '+name)}
-        catch{new Notice('Select the address under Review search destinations.')}
+      let address;
+      row.addButton(btn=>btn.setButtonText('Select link').onClick(()=>{
+        if(!address){
+          address=el.createEl('input',{cls:'os-bulk',attr:{readonly:'','aria-label':'Address for '+name}});
+          address.value=url;
+          row.settingEl.after(address);
+        }
+        address.focus();
+        address.select();
+        new Notice('Press Command+C or Ctrl+C to copy the selected address.');
       }));
     }
     if(!selected.length)el.createEl('p',{text:'No matching stores.'});
@@ -375,6 +382,7 @@ module.exports=class OpenShelf extends Plugin{
       return;
     }
     this.custom=this.config.custom;
+    registerBookPaths(this);
     startChecks(this);
     this.addCommand({id:'alerts',name:'Price alerts',callback:()=>new AlertList(this).open()});
     this.addCommand({id:'stats',name:'Reading statistics',callback:()=>new StatsModal(this).open()});

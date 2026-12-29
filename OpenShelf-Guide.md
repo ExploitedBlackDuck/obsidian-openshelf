@@ -4,12 +4,18 @@ OpenShelf keeps a book list in your Obsidian vault. You can track what you own, 
 
 ## Install the desktop beta
 
-1. Use Obsidian desktop 1.6.0 or later. Back up your vault and use a test vault. Extract **OpenShelf-0.9.5-beta.zip** from [GitHub Releases](https://github.com/ExploitedBlackDuck/obsidian-openshelf/releases/tag/0.9.5).
-2. Copy the **openshelf** folder to **.obsidian/plugins** inside that vault. On a Mac, press **Command + Shift + .** in Finder to show hidden folders. On Windows, use **View → Show → Hidden items**. On Linux, try **Ctrl + H**. Create **plugins** if it's missing. Check that you have `.obsidian/plugins/openshelf/main.js`.
+1. Back up your vault. Download **main.js**, **manifest.json** and **styles.css** from [Release 0.9.6](https://github.com/ExploitedBlackDuck/obsidian-openshelf/releases/tag/0.9.6). Skip the source archives.
+2. Create the folder `.obsidian/plugins/openshelf` in your test vault. Put all three files directly inside it. On a Mac, press **Command + Shift + .** in Finder to show hidden folders.
 3. Open **Settings → Community plugins** in Obsidian. If you trust the code, enable community plugins for this test vault and turn on **OpenShelf**. Restart Obsidian if the entry is missing.
 4. Press **Command + P** on Mac or **Ctrl + P** on Windows. Search for **OpenShelf** and choose **Open library**.
 
 Already using OpenShelf? Disable it first. Replace only main.js, styles.css and manifest.json. Keep data.json, your notes and your covers. Enable the plugin again.
+
+### Upgrading to 0.9.6
+
+OpenShelf looks for book notes in **OpenShelf** and its subfolders. It remembers books you move out while the plugin is active. If you moved a book before upgrading or while the plugin was off, open its note and run **OpenShelf → Link or unlink this book outside OpenShelf**. This restores the book to the library and price checks. Repeat to unlink it. The note stays in place.
+
+To copy a bookstore address, choose **Select link**, then press **Command+C** or **Ctrl+C**. The plugin no longer writes to your clipboard. The separate browser extension still offers manual import by copying a link.
 
 ## Try three things in Sample books
 
@@ -49,7 +55,7 @@ Choose one ZIP above and extract it to its own folder. Use a test profile where 
 - **Firefox 142 or later**. Open `about:debugging#/runtime/this-firefox`, choose **Load Temporary Add-on** and select the extracted `manifest.json`. Firefox removes this temporary installation on restart. [Mozilla instructions](https://extensionworkshop.com/documentation/develop/temporary-installation-in-firefox/).
 - **Safari on Mac**. In **Safari → Settings → Advanced**, show features for web developers. In **Settings → Developer**, select **Add Temporary Extension** and choose the extracted folder. Review the unsigned extension prompt. Confirm OpenShelf is enabled under **Extensions**. Safari removes it when you quit or after 24 hours. If the option is missing, use manual entry. [Apple instructions](https://developer.apple.com/documentation/safariservices/running-your-safari-web-extension).
 
-Only load extensions whose source you trust. The Firefox and Safari packages are for testing. They don’t include a signed installer. OpenShelf 0.9.5 is desktop only.
+Only load extensions whose source you trust. The Firefox and Safari packages are for testing. They don’t include a signed installer. OpenShelf 0.9.6 is desktop only.
 
 ### Save a book from the browser
 

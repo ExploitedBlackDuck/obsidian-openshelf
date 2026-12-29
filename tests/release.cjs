@@ -16,7 +16,7 @@ for(const [label,data] of [['fresh',null],['legacy',[['Local','https://shop.exam
  test(label+' repeatedly loads without writing preferences or leaving timers',async()=>{
   for(let i=0;i<30;i++){
    const plugin=new mod.exports(),cleanup=[],commands=[],protocols=[];
-   Object.assign(plugin,{app:{workspace:{onLayoutReady:cb=>cb()}},loadData:async()=>structuredClone(data),saveData:()=>assert.fail('unsolicited write'),
+   Object.assign(plugin,{registerEvent(){},app:{vault:{on(){}},workspace:{onLayoutReady:cb=>cb()}},loadData:async()=>structuredClone(data),saveData:()=>assert.fail('unsolicited write'),
     register:fn=>cleanup.push(fn),registerInterval:id=>cleanup.push(()=>clearInterval(id)),addCommand:c=>commands.push(c.id),
     addRibbonIcon(){},registerView(){},addSettingTab(){},registerObsidianProtocolHandler:name=>protocols.push(name)});
    try{
@@ -76,4 +76,37 @@ test('Saving without opting in passes no cover key',async()=>{
  const modal=new Modal({app:{},saveBook:async(b,k)=>{key=k}},{title:'Test',asin:'0123456789',cover:'ABC123'});
  Object.assign(modal,{app:{vault:{getName:()=> 'QA'}},contentEl:{createEl(){}},setTitle(){},results(){}});
  modal.onOpen();await save();assert.equal(toggle,false);assert.equal(key,null);
+});
+test('Root build matches plugin and has no broad file, clipboard or CSS overrides',()=>{
+ assert.equal(metadata.version,require('../package.json').version);
+ for(const name of ['main.js','manifest.json','styles.css'])assert.deepEqual(fs.readFileSync(name),fs.readFileSync('openshelf/'+name));
+ assert.doesNotMatch(bundle,/\b(?:getMarkdownFiles|getFiles|getAllLoadedFiles|clipboard|execCommand)\b/);
+ assert.match(bundle,/address\.select\(\)/);
+ assert.doesNotMatch(fs.readFileSync('styles.css','utf8'),/!\s*important|clip-path/i);
+});
+test('Only shelf notes and linked books are indexed across moves, restart, unlink and deletion',async()=>{
+ const {registerBookPaths,libraryBooks,preferences}=new Function('module','require',bundle+'\nreturn {registerBookPaths,libraryBooks,preferences}')({},()=>({Plugin:class{},Modal:class{},PluginSettingTab:class{},Notice:class{}}));
+ const events={},book={path:'OpenShelf/School/A.md',extension:'md',stat:{ctime:1}};
+ const root={children:[{children:[book,{extension:'png'}]}]};
+ const app={workspace:{getActiveFile:()=>book,trigger(){}},vault:{on:(k,f)=>events[k]=f,getAbstractFileByPath:path=>{
+   if(path==='OpenShelf')return root;
+   assert.equal(path,book.path);return book;
+ }},metadataCache:{getFileCache:f=>{assert.equal(f,book);return {frontmatter:{openshelf:true,title:'A'}}}}};
+ let command,saved;
+ const plugin={app,config:preferences({bookPaths:['/','../a.md','.obsidian/x.md','X/../A.md']}),register(){},registerEvent(){},addCommand:c=>command=c,saveData:v=>saved=v};
+ registerBookPaths(plugin);
+ assert.equal(libraryBooks(app).length,1);
+ root.children=[];
+ book.path='Other/A.md';
+ assert.equal(libraryBooks(app).length,0);
+ assert(command.checkCallback(true));command.checkCallback(false);
+ assert.equal(libraryBooks(app).length,1);
+ command.checkCallback(false);assert.equal(libraryBooks(app).length,0);
+ events.rename(book,'OpenShelf/School/A.md');
+ book.path='Other/B.md';events.rename(book,'Other/A.md');
+ await plugin.pending;
+ assert.deepEqual(saved.bookPaths,['Other/B.md']);
+ registerBookPaths({...plugin,config:preferences(saved)});
+ assert.equal(libraryBooks(app).length,1);
+ events.delete(book);assert.equal(libraryBooks(app).length,0);
 });

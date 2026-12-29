@@ -16,7 +16,7 @@ function preferences(raw){
    if(/^HTTP (401|403|429)\b/.test(w.error||'')&&Object.hasOwn(priceSources,w.source))paused[w.source]=w.error;
  }
  for(const w of Object.values(watches))if(paused[w.source])w.pause=paused[w.source];
- return {paused,custom:Array.isArray(cfg.custom)?cfg.custom:[],goal:Number(cfg.goal)||0,
+ return {bookPaths:Array.isArray(cfg.bookPaths)?cfg.bookPaths.filter(validBookPath):[],paused,custom:Array.isArray(cfg.custom)?cfg.custom:[],goal:Number(cfg.goal)||0,
    watches,...libraryConfig(cfg),alerts:Array.isArray(cfg.alerts)?cfg.alerts:[]};
 }
 function persist(p){

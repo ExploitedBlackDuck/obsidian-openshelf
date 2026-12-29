@@ -3,3 +3,8 @@ OpenShelf-Preview.html
 .DS_Store
 openshelf/data.json
 dist/
+/main.js
+/styles.css
+/openshelf/main.js
+/openshelf/styles.css
+/openshelf/manifest.json

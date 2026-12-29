@@ -1,0 +1,40 @@
+name: Verify and attest OpenShelf
+on:
+  push:
+    tags: ['[0-9]+.[0-9]+.[0-9]+']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+  attestations: write
+  artifact-metadata: write
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Check version, build and test
+        run: |
+          test "$GITHUB_REF" = "refs/tags/$(node -p 'require("./manifest.json").version')"
+          npm ci --ignore-scripts
+          npm test
+          python3 ports/build.py
+          node --test ports/check.mjs
+          sha256sum main.js manifest.json styles.css > "$RUNNER_TEMP/checksums"
+          npm run build
+          sha256sum -c "$RUNNER_TEMP/checksums"
+      - uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4
+        with:
+          subject-path: |
+            main.js
+            manifest.json
+            styles.css

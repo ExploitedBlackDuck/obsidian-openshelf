@@ -1,0 +1,11 @@
+{
+  "name": "obsidian-openshelf",
+  "version": "0.9.6",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "build": "node build.cjs",
+    "test": "npm run build && node --test tests/*.mjs tests/*.cjs"
+  },
+  "devDependencies": {"linkedom": "0.18.12"}
+}

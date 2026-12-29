@@ -8,9 +8,9 @@ Found a book on Amazon? Save it in Obsidian, check your library and compare pric
 
 These optional 0.2.1 beta downloads are for desktop testing. Firefox and Safari are unsigned temporary extensions. You can always use **My library → Add book** without a browser extension.
 
-**0.9.5 public beta** · Obsidian desktop 1.6.0 or later · Tested on macOS
+**0.9.6 public beta** · Obsidian desktop 1.6.0 or later · Tested on macOS
 
-[Download the beta ZIP](https://github.com/ExploitedBlackDuck/obsidian-openshelf/releases/download/0.9.5/OpenShelf-0.9.5-beta.zip) · [Read the guide with 11 examples](OpenShelf-Guide.md) · [Download the silent video](https://github.com/ExploitedBlackDuck/obsidian-openshelf/releases/download/0.9.5/OpenShelf-Tour.mp4) · [English captions](https://github.com/ExploitedBlackDuck/obsidian-openshelf/releases/download/0.9.5/OpenShelf-Tour.srt)
+[Get OpenShelf](https://community.obsidian.md/plugins/openshelf) · [Read the guide with 11 examples](OpenShelf-Guide.md) · [Download the silent video](https://github.com/ExploitedBlackDuck/obsidian-openshelf/releases/download/0.9.5/OpenShelf-Tour.mp4) · [English captions](https://github.com/ExploitedBlackDuck/obsidian-openshelf/releases/download/0.9.5/OpenShelf-Tour.srt)
 
 ![The Quiet Atlas at page 164 of 328 in the sample library](docs/reading.png)
 
@@ -22,7 +22,7 @@ Choose one ZIP above and extract it to its own folder. Use a test profile where 
 - **Firefox 142 or later**. Open `about:debugging#/runtime/this-firefox`, choose **Load Temporary Add-on** and select the extracted `manifest.json`. Firefox removes this temporary installation on restart. [Mozilla instructions](https://extensionworkshop.com/documentation/develop/temporary-installation-in-firefox/).
 - **Safari on Mac**. In **Safari → Settings → Advanced**, show features for web developers. In **Settings → Developer**, select **Add Temporary Extension** and choose the extracted folder. Review the unsigned extension prompt. Confirm OpenShelf is enabled under **Extensions**. Safari removes it when you quit or after 24 hours. If the option is missing, use manual entry. [Apple instructions](https://developer.apple.com/documentation/safariservices/running-your-safari-web-extension).
 
-Only load extensions whose source you trust. The Firefox and Safari packages are for testing. They don’t include a signed installer. OpenShelf 0.9.5 is desktop only.
+Only load extensions whose source you trust. The Firefox and Safari packages are for testing. They don’t include a signed installer. OpenShelf 0.9.6 is desktop only.
 
 ## Install in a test vault
 
@@ -30,13 +30,19 @@ In Obsidian desktop, open **Settings → Community plugins → Browse**, search 
 
 ### Manual installation
 
-1. Back up your vault. Download **OpenShelf-0.9.5-beta.zip** from [Releases](https://github.com/ExploitedBlackDuck/obsidian-openshelf/releases/tag/0.9.5). GitHub's automatic source archives are for developers.
-2. Extract the ZIP. Copy the **openshelf** folder into **.obsidian/plugins** inside your test vault. Create **plugins** if missing. The final path should be `.obsidian/plugins/openshelf/main.js`, alongside `manifest.json` and `styles.css`.
+1. Back up your vault. Download **main.js**, **manifest.json** and **styles.css** from [Release 0.9.6](https://github.com/ExploitedBlackDuck/obsidian-openshelf/releases/tag/0.9.6). Skip the source archives.
+2. Create the folder `.obsidian/plugins/openshelf` in your test vault. Put all three files directly inside it. On a Mac, press **Command + Shift + .** in Finder to show hidden folders.
 3. To see hidden folders, press **Command + Shift + .** in Finder. On Windows, choose **View → Show → Hidden items** in File Explorer. In many Linux file managers, press **Ctrl + H**.
 4. Restart Obsidian. In **Settings → Community plugins**, enable community plugins if you trust the code, then turn on **OpenShelf**.
 5. Open the command palette with **Command + P** on Mac or **Ctrl + P** on Windows or Linux. Search for **OpenShelf** and choose **Open library**.
 
 **Upgrading?** Disable OpenShelf first. Replace only main.js, manifest.json and styles.css. Keep data.json, your notes and covers. Re-enable the plugin.
+
+### Upgrading to 0.9.6
+
+OpenShelf looks for book notes in **OpenShelf** and its subfolders. It remembers books you move out while the plugin is active. If you moved a book before upgrading or while the plugin was off, open its note and run **OpenShelf → Link or unlink this book outside OpenShelf**. This restores the book to the library and price checks. Repeat to unlink it. The note stays in place.
+
+To copy a bookstore address, choose **Select link**, then press **Command+C** or **Ctrl+C**. The plugin no longer writes to your clipboard. The separate browser extension still offers manual import by copying a link.
 
 ## Try it in a minute
 
@@ -67,6 +73,6 @@ The [90-second tour](https://github.com/ExploitedBlackDuck/obsidian-openshelf/re
 
 ## Build and test
 
-With Node.js 22 or later, run `node build.cjs` to regenerate the plugin and local HTML preview. To run the offline tests, install the test dependency with `npm install --no-save --package-lock=false linkedom@0.18.12` and run `node --test tests/*.mjs tests/*.cjs` in a shell that expands wildcards.
+With Node.js 22 or later, run `npm ci --ignore-scripts`, then `npm test`. Run `npm run build` for the dependency-free build. Release only the root files `main.js`, `styles.css` and `manifest.json`. The matching numeric Git tag triggers tests and GitHub build attestations. Verify each file with `gh attestation verify FILE --repo ExploitedBlackDuck/obsidian-openshelf --source-ref refs/tags/0.9.6` before publishing.
 
 Run `python3 ports/build.py` to generate the Firefox and Safari ZIPs in `dist`. With the test dependency above, run `node --test ports/check.mjs` for packaged popup tests. On macOS with Xcode, run `bash ports/build-safari.sh` for an unsigned local build check.

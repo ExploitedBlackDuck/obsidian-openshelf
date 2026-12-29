@@ -3,10 +3,10 @@ import assert from 'node:assert/strict';
 import {test} from 'node:test';
 const {parseHTML}=await import(process.env.SHELF_DOM||'linkedom/worker');
 const {libraryBooks,saveReading,mountLibrary}=new Function('module','require',fs.readFileSync('openshelf/main.js','utf8')+'\nreturn {libraryBooks,saveReading,mountLibrary}')({},()=>({Plugin:class{},Modal:class{},PluginSettingTab:class{}}));
-const file={stat:{ctime:64}},cover='OpenShelf/Covers/ABC123.jpg';
+const file={extension:'md',stat:{ctime:64}},cover='OpenShelf/Covers/ABC123.jpg';
 function setup(){
  const f={openshelf:true,title:'Atlas',cover,tags:['keep'],status:'wishlist'};
- const app={metadataCache:{getFileCache:x=>x===file?{frontmatter:f}:{}},vault:{getMarkdownFiles:()=>[file,{}],getAbstractFileByPath:p=>p===cover?file:null,getResourcePath:()=> 'local.jpg'},fileManager:{processFrontMatter:(target,cb)=>{assert.equal(target,file);cb(f)}}};
+ const app={metadataCache:{getFileCache:x=>x===file?{frontmatter:f}:{}},vault:{getAbstractFileByPath:p=>p==='OpenShelf'?{children:[file,{}]}:p===cover?file:null,getResourcePath:()=> 'local.jpg'},fileManager:{processFrontMatter:(target,cb)=>{assert.equal(target,file);cb(f)}}};
  return {app,f,b:libraryBooks(app)[0]};
 }
 test('Existing wishlist and local cover',()=>{
@@ -103,7 +103,7 @@ test('YAML dates remain visible and editable, with stable order for equal timest
  const {app,f}=setup();f.openshelf_read_by=new Date('2027-02-01T00:00:00Z');
  const b=libraryBooks(app)[0];assert.equal(b.assignment,'2027-02-01');
  await saveReading(app,b,{...b,assignment:'2027-03-02'});assert.equal(f.openshelf_read_by,'2027-03-02');
- app.vault.getMarkdownFiles=()=>['Z','A'].map(path=>({path,stat:{ctime:1}}));
+ app.vault.getAbstractFileByPath=()=>({children:['Z','A'].map(path=>({extension:'md',path,stat:{ctime:1}}))});
  app.metadataCache.getFileCache=()=>({frontmatter:f});
  assert.deepEqual(libraryBooks(app).map(b=>b.file.path),['A','Z']);
 });

@@ -45,10 +45,77 @@ function libraryRow(vault,file,f){
      finishedDate:calendarDay(f.openshelf_finished)||clean(f.openshelf_finished,10),status:Object.hasOwn(shelfNames,f.status)?f.status:'wishlist',purchased:f.purchased===true,
      course:clean(f.course,160),bookstore:clean(f.bookstore,160),page:valid(f.page),total:f.percent===true?100:valid(f.total),percent:f.percent===true};
 }
+// A note outside OpenShelf must have been explicitly linked or moved from the shelf.
+const linkedBooks=new WeakMap();
+function validBookPath(path){
+ return typeof path==='string'&&/\.md$/i.test(path)&&!path.startsWith('OpenShelf/')&&
+   !path.includes('\\')&&path.split('/').every(part=>part&&!part.startsWith('.'));
+}
+function registerBookPaths(plugin){
+ const {app,config}=plugin;
+ const paths=new Set(config.bookPaths);
+ linkedBooks.set(app,paths);
+ plugin.register(()=>linkedBooks.delete(app));
+ function update(){
+   config.bookPaths=[...paths];
+   app.workspace.trigger('openshelf:libraries');
+   persist(plugin).catch(()=>new Notice('Could not save moved book paths. Link the note again after restarting.'));
+ }
+ function isBook(file){
+   return file?.extension==='md'&&app.metadataCache.getFileCache(file)?.frontmatter?.openshelf===true;
+ }
+ plugin.addCommand({id:'link-book',name:'Link or unlink this book outside OpenShelf',checkCallback:checking=>{
+   const file=app.workspace.getActiveFile();
+   if(!validBookPath(file?.path)||(!paths.has(file.path)&&!isBook(file)))return false;
+   if(!checking){
+     const removed=paths.delete(file.path);
+     if(!removed)paths.add(file.path);
+     update();
+     new Notice(removed?'Book unlinked. Your note is unchanged.':'Book linked to OpenShelf.');
+   }
+   return true;
+ }});
+ plugin.registerEvent(app.vault.on('rename',(file,oldPath)=>{
+   let changed=false;
+   for(const path of [...paths]){
+     if(path!==oldPath&&!path.startsWith(oldPath+'/'))continue;
+     paths.delete(path);
+     const next=file.path+path.slice(oldPath.length);
+     if(validBookPath(next))paths.add(next);
+     changed=true;
+   }
+   if((oldPath==='OpenShelf'||oldPath.startsWith('OpenShelf/'))&&!file.path.startsWith('OpenShelf/')){
+     for(const item of shelfFiles(file)){
+       if(validBookPath(item.path)&&isBook(item)){paths.add(item.path);changed=true}
+     }
+   }
+   if(changed)update();
+ }));
+ plugin.registerEvent(app.vault.on('delete',file=>{
+   let changed=false;
+   for(const path of [...paths]){
+     if(path===file.path||path.startsWith(file.path+'/')){paths.delete(path);changed=true}
+   }
+   if(changed)update();
+ }));
+}
+function* shelfFiles(root){
+ const stack=root?[root]:[];
+ while(stack.length){
+   const item=stack.pop();
+   if(item.children){for(const child of item.children)stack.push(child)}
+   else if(item.extension==='md')yield item;
+ }
+}
 function libraryBooks(app){
  const {vault,metadataCache}=app;
  const result=[];
- for(const file of vault.getMarkdownFiles()){
+ const files=new Set(shelfFiles(vault.getAbstractFileByPath('OpenShelf')));
+ for(const path of linkedBooks.get(app)||[]){
+   const file=vault.getAbstractFileByPath(path);
+   if(file?.extension==='md')files.add(file);
+ }
+ for(const file of files){
    const f=metadataCache.getFileCache(file)?.frontmatter;
    const row=libraryRow(vault,file,f);
    if(row)result.push(row);
@@ -130,14 +197,14 @@ function registerLibrary(plugin){
      this.registerEvent(ws.on('openshelf:libraries',schedule));
      this.registerEvent(app.metadataCache.on('resolved',schedule));
      this.registerEvent(app.metadataCache.on('changed',(file,data,cache)=>{
-       if(cache?.frontmatter?.openshelf===true||this.known.has(file))schedule();
+       if(cache?.frontmatter?.openshelf===true||this.known?.has(file))schedule();
      }));
      const changed=file=>{
        if(this.known?.has(file)||file.children||file.path?.startsWith('OpenShelf/Covers/'))schedule();
      };
      this.registerEvent(app.vault.on('delete',changed));
      this.registerEvent(app.vault.on('rename',(file,oldPath)=>{
-       if(oldPath?.startsWith('OpenShelf/Covers/'))schedule();else changed(file);
+       if(file.path?.startsWith('OpenShelf/')||oldPath?.startsWith('OpenShelf/'))schedule();else changed(file);
      }));
      ws.onLayoutReady(()=>{if(this.contentEl.isConnected)schedule()});
    }

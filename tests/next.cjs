@@ -124,14 +124,14 @@ test('Successful checks retain only changed online offers, separate from manual 
 });
 test('Removed or duplicate ISBNs suspend background checks',()=>{
  const eligible=new Function('module','require',fs.readFileSync('openshelf/main.js','utf8')+'\nreturn watchableBooks')({},()=>({Plugin:class{},PluginSettingTab:class{},Modal:class{}}));
- const files=[],app={vault:{getMarkdownFiles:()=>files},metadataCache:{getFileCache:()=>({frontmatter:{...book,openshelf:true}})}};
- assert(!eligible(app)(watch()));files.push({stat:{ctime:1}});assert(eligible(app)(watch()));
- files.push({stat:{ctime:2}});assert(!eligible(app)(watch()));
+ const files=[],app={vault:{getAbstractFileByPath:()=>({children:files})},metadataCache:{getFileCache:()=>({frontmatter:{...book,openshelf:true}})}};
+ assert(!eligible(app)(watch()));files.push({extension:'md',stat:{ctime:1}});assert(eligible(app)(watch()));
+ files.push({extension:'md',stat:{ctime:2}});assert(!eligible(app)(watch()));
 });
 
 test('Duplicate ISBN never starts a check or records an attempt',async()=>{
  const w=watch(),f={openshelf:true,isbn,title:'Sample'};
- const app={vault:{getMarkdownFiles:()=>[{stat:{ctime:1}},{stat:{ctime:2}}]},metadataCache:{getFileCache:()=>({frontmatter:f})}};
+ const app={vault:{getAbstractFileByPath:()=>({children:[{extension:'md',stat:{ctime:1}},{extension:'md',stat:{ctime:2}}]})},metadataCache:{getFileCache:()=>({frontmatter:f})}};
  let writes=0,reads=0;
  const p={app,controller:new AbortController(),config:preferences({watches:{[isbn]:w}}),saveData:async()=>writes++};
  assert.equal(await checkWatch(p,w,async()=>{reads++;return q}),false);
